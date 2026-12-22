@@ -1,0 +1,28 @@
+<div class="tools">
+<small>آخرین درخواست · {{stamp}} تهران</small>
+@if(rights.has('Summary')||rights.has('TrialBalance')||rights.has('DifferenceReport')){
+<select aria-label="ارز گزارش" [value]="currency" [disabled]="busy" (change)="currency=$any($event.target).value;reload()"><option value="IRR">ریال ایران</option><option value="USD">سنت آمریکا</option></select>}
+@if(rights.has('Summary')||rights.has('ListAudit')||rights.has('DifferenceReport')){
+<select aria-label="دوره گزارش" [value]="days" [disabled]="busy" (change)="days=+$any($event.target).value;reload()"><option value="7">۷ روز اخیر</option><option value="1">امروز</option><option value="30">۳۰ روز اخیر</option></select>}
+<button [disabled]="busy" (click)="reload()">↻ به‌روزرسانی</button>
+@if(rights.has('ExportTransactions')){<button [disabled]="busy" (click)="export()">دریافت CSV</button>}
+</div>
+@if(busy){<progress aria-label="بارگذاری"></progress>}
+@for(e of errors;track $index){<p class="bad" role="alert">{{e}}</p>}
+@for(w of warnings;track w){<section class="warning" role="alert">{{w}}</section>}
+<div class="metrics">@for(c of cards;track c.label){<article><small>{{c.label}}</small><strong dir="ltr">{{c.value}}</strong></article>}</div>
+@if(series.length){
+<section><h3>جریان وجه <small>· {{currency}}</small></h3>
+<div class="legend"><span>● واریز</span> <span>● برداشت</span></div>
+<div class="plot" dir="ltr">@for(d of series;track d.label){<div class="slot" tabindex="0" [attr.aria-label]="d.label+' واریز '+fmt(d.deposit)+' برداشت '+fmt(d.withdrawal)">
+<div class="bars"><i [style.height.%]="height(d.deposit)"></i><i [style.height.%]="height(d.withdrawal)"></i></div>
+<small>{{d.label}}</small><div class="tip" dir="rtl">واریز {{fmt(d.deposit)}}<br>برداشت {{fmt(d.withdrawal)}}</div></div>}</div>
+<small>فقط مبالغ ثبت‌شده · برای نمایش مبلغ، روز را انتخاب کنید.</small></section>
+<details class="note"><summary>مبنای گزارش و هشدارها</summary>مانده‌ها تا پایان بازه و گردش از ابتدای بازه محاسبه می‌شود. هشدار سرعت برای پنجمین برداشت یا انتقال هر کاربر در پنج دقیقه و هر رخداد بعدی در پنجرهٔ مشابه ثبت می‌شود. هشدار نیازمند بررسی است.</details>}
+<div class="panels">@for(l of links;track l.route){<section>
+<h3>{{l.title}} <a [routerLink]="'/'+l.route">مشاهده ←</a></h3>
+@for(item of l.items;track $index){<div class="record"><bdi>{{item.title}}</bdi><small style="overflow-wrap:anywhere">{{item.detail}}</small>
+@if(item.review && rights.has(item.review)){<button (click)="review.emit({name:item.review,row:item.row})">بررسی مورد</button>}</div>}@empty{<p>موردی در صفحهٔ اخیر وجود ندارد.</p>}
+<small>حداکثر ۶ ردیف از ۲۰ رکورد اخیر</small>
+</section>}</div>
+<div class="health"><small>پایش دقیقه‌ای</small>@for(s of health;track s.name){<span [class.down]="!s.ok">{{s.name}} · {{s.ok?'آماده':'بررسی شود'}}</span>}</div>

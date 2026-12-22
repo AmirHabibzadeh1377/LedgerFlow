@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<ItemGroup>
+
+
+<EmbeddedResource Include="catalog.json;public.json;sandbox.json"/></ItemGroup></Project>

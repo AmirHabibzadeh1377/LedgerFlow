@@ -1,0 +1,445 @@
+@host = https://localhost:8443
+
+### Register
+POST {{host}}/api/v1/auth/register
+Content-Type: application/json
+
+{"email": "{{email}}", "password": "{{password}}"}
+
+### Login
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{"email": "{{email}}", "password": "{{password}}"}
+
+### VerifyLogin
+POST {{host}}/api/v1/auth/mfa/verify
+Content-Type: application/json
+
+{"challengeId": "{{challengeId}}", "code": "{{code}}"}
+
+### Refresh
+POST {{host}}/api/v1/auth/refresh
+X-CSRF: {{XCSRF}}
+Origin: {{Origin}}
+
+### Logout
+POST {{host}}/api/v1/auth/logout
+X-CSRF: {{XCSRF}}
+Origin: {{Origin}}
+
+### ListSessions
+GET {{host}}/api/v1/auth/sessions
+Authorization: Bearer {{accessToken}}
+
+### RevokeSession
+DELETE {{host}}/api/v1/auth/sessions/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### SetupMfa
+POST {{host}}/api/v1/auth/mfa/setup
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"password": "{{password}}"}
+
+### EnableMfa
+POST {{host}}/api/v1/auth/mfa/enable
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"code": "{{code}}"}
+
+### ListUsers
+GET {{host}}/api/v1/users
+Authorization: Bearer {{accessToken}}
+
+### GetMe
+GET {{host}}/api/v1/users/me
+Authorization: Bearer {{accessToken}}
+
+### GetUser
+GET {{host}}/api/v1/users/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### SetUserStatus
+PUT {{host}}/api/v1/users/{{id}}/status
+Authorization: Bearer {{accessToken}}
+If-Match: {{IfMatch}}
+Content-Type: application/json
+
+{"status": "{{status}}", "reason": "{{reason}}"}
+
+### SetUserRoles
+PUT {{host}}/api/v1/users/{{id}}/roles
+Authorization: Bearer {{accessToken}}
+If-Match: {{IfMatch}}
+Content-Type: application/json
+
+{"roleIds": [], "reason": "{{reason}}"}
+
+### ListRoles
+GET {{host}}/api/v1/roles
+Authorization: Bearer {{accessToken}}
+
+### CreateRole
+POST {{host}}/api/v1/roles
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"name": "{{name}}"}
+
+### GetRole
+GET {{host}}/api/v1/roles/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### SetRolePermissions
+PUT {{host}}/api/v1/roles/{{id}}/permissions
+Authorization: Bearer {{accessToken}}
+If-Match: {{IfMatch}}
+Content-Type: application/json
+
+{"permissionIds": [], "reason": "{{reason}}"}
+
+### DeleteRole
+DELETE {{host}}/api/v1/roles/{{id}}
+Authorization: Bearer {{accessToken}}
+If-Match: {{IfMatch}}
+
+### ListPermissions
+GET {{host}}/api/v1/permissions
+Authorization: Bearer {{accessToken}}
+
+### MyPermissions
+GET {{host}}/api/v1/permissions/me
+Authorization: Bearer {{accessToken}}
+
+### GetPermission
+GET {{host}}/api/v1/permissions/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### ListWallets
+GET {{host}}/api/v1/wallets
+Authorization: Bearer {{accessToken}}
+
+### CreateWallet
+POST {{host}}/api/v1/wallets
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"currency": "{{currency}}"}
+
+### GetWallet
+GET {{host}}/api/v1/wallets/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### FreezeWallet
+POST {{host}}/api/v1/wallets/{{id}}/freeze
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### UnfreezeWallet
+POST {{host}}/api/v1/wallets/{{id}}/unfreeze
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### CloseWallet
+POST {{host}}/api/v1/wallets/{{id}}/close
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### GetLimits
+GET {{host}}/api/v1/wallets/{{id}}/limits
+Authorization: Bearer {{accessToken}}
+
+### SetLimits
+PUT {{host}}/api/v1/wallets/{{id}}/limits
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+If-Match: {{IfMatch}}
+Content-Type: application/json
+
+{"dailyMinor": "{{dailyMinor}}", "perTransferMinor": "{{perTransferMinor}}", "reason": "{{reason}}"}
+
+### ListCurrencies
+GET {{host}}/api/v1/wallets/currencies
+Authorization: Bearer {{accessToken}}
+
+### GetBalance
+GET {{host}}/api/v1/wallets/{{id}}/balance
+Authorization: Bearer {{accessToken}}
+
+### ListHolds
+GET {{host}}/api/v1/wallets/{{id}}/holds
+Authorization: Bearer {{accessToken}}
+
+### PlaceHold
+POST {{host}}/api/v1/wallets/{{id}}/holds
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"amountMinor": "{{amountMinor}}", "currency": "{{currency}}", "reason": "{{reason}}", "expiresAt": "{{expiresAt}}"}
+
+### ReleaseHold
+POST {{host}}/api/v1/wallets/{{id}}/holds/{{holdId}}/release
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### CreateDeposit
+POST {{host}}/api/v1/deposits
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"walletId": "{{walletId}}", "amountMinor": "{{amountMinor}}", "currency": "{{currency}}", "reference": "{{reference}}"}
+
+### ListDeposits
+GET {{host}}/api/v1/deposits
+Authorization: Bearer {{accessToken}}
+
+### GetDeposit
+GET {{host}}/api/v1/deposits/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### SimulateDeposit
+POST {{host}}/api/v1/deposits/{{id}}/simulate
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"outcome": "{{outcome}}", "providerRef": "{{providerRef}}"}
+
+### CreateWithdrawal
+POST {{host}}/api/v1/withdrawals
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"walletId": "{{walletId}}", "amountMinor": "{{amountMinor}}", "currency": "{{currency}}", "reference": "{{reference}}", "beneficiaryId": "{{beneficiaryId}}"}
+
+### ListWithdrawals
+GET {{host}}/api/v1/withdrawals
+Authorization: Bearer {{accessToken}}
+
+### GetWithdrawal
+GET {{host}}/api/v1/withdrawals/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### CancelWithdrawal
+POST {{host}}/api/v1/withdrawals/{{id}}/cancel
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### SimulateWithdrawal
+POST {{host}}/api/v1/withdrawals/{{id}}/simulate
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"outcome": "{{outcome}}", "providerRef": "{{providerRef}}"}
+
+### CreateTransfer
+POST {{host}}/api/v1/transfers
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"sourceWalletId": "{{sourceWalletId}}", "destinationWalletId": "{{destinationWalletId}}", "amountMinor": "{{amountMinor}}", "currency": "{{currency}}", "reference": "{{reference}}"}
+
+### ListTransfers
+GET {{host}}/api/v1/transfers
+Authorization: Bearer {{accessToken}}
+
+### GetTransfer
+GET {{host}}/api/v1/transfers/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### QuoteTransfer
+POST {{host}}/api/v1/transfers/quote
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"sourceWalletId": "{{sourceWalletId}}", "destinationWalletId": "{{destinationWalletId}}", "amountMinor": "{{amountMinor}}", "currency": "{{currency}}"}
+
+### ListTransactions
+GET {{host}}/api/v1/transactions
+Authorization: Bearer {{accessToken}}
+
+### GetTransaction
+GET {{host}}/api/v1/transactions/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### GetTimeline
+GET {{host}}/api/v1/transactions/{{id}}/timeline
+Authorization: Bearer {{accessToken}}
+
+### RefundTransfer
+POST {{host}}/api/v1/transactions/{{id}}/refunds
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"amountMinor": "{{amountMinor}}", "currency": "{{currency}}", "reference": "{{reference}}", "reason": "{{reason}}"}
+
+### ListRefunds
+GET {{host}}/api/v1/transactions/{{id}}/refunds
+Authorization: Bearer {{accessToken}}
+
+### ReverseTransfer
+POST {{host}}/api/v1/transactions/{{id}}/reversals
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}", "reference": "{{reference}}"}
+
+### ListAccounts
+GET {{host}}/api/v1/ledger/accounts
+Authorization: Bearer {{accessToken}}
+
+### GetAccount
+GET {{host}}/api/v1/ledger/accounts/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### ListAccountLines
+GET {{host}}/api/v1/ledger/accounts/{{id}}/lines
+Authorization: Bearer {{accessToken}}
+
+### ListEntries
+GET {{host}}/api/v1/ledger/entries
+Authorization: Bearer {{accessToken}}
+
+### GetEntry
+GET {{host}}/api/v1/ledger/entries/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### TrialBalance
+GET {{host}}/api/v1/ledger/trial-balance?currency={{currency}}&asOf={{asOf}}
+Authorization: Bearer {{accessToken}}
+
+### CreateSettlement
+POST {{host}}/api/v1/settlements
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"currency": "{{currency}}", "cutoff": "{{cutoff}}"}
+
+### ListSettlements
+GET {{host}}/api/v1/settlements
+Authorization: Bearer {{accessToken}}
+
+### GetSettlement
+GET {{host}}/api/v1/settlements/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### ListSettlementItems
+GET {{host}}/api/v1/settlements/{{id}}/items
+Authorization: Bearer {{accessToken}}
+
+### ApproveSettlement
+POST {{host}}/api/v1/settlements/{{id}}/approve
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### ExecuteSettlement
+POST {{host}}/api/v1/settlements/{{id}}/execute
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+
+### RetrySettlement
+POST {{host}}/api/v1/settlements/{{id}}/retry
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}"}
+
+### ImportStatement
+POST {{host}}/api/v1/reconciliation/imports
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"statementId": "{{statementId}}", "currency": "{{currency}}", "from": "{{from}}", "to": "{{to}}", "rows": []}
+
+### ListRuns
+GET {{host}}/api/v1/reconciliation/runs
+Authorization: Bearer {{accessToken}}
+
+### GetRun
+GET {{host}}/api/v1/reconciliation/runs/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### MatchStatement
+POST {{host}}/api/v1/reconciliation/runs/{{id}}/match
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+
+### ListDiscrepancies
+GET {{host}}/api/v1/reconciliation/runs/{{id}}/discrepancies
+Authorization: Bearer {{accessToken}}
+
+### ResolveDifference
+POST {{host}}/api/v1/reconciliation/discrepancies/{{id}}/resolve
+Authorization: Bearer {{accessToken}}
+Idempotency-Key: {{IdempotencyKey}}
+Content-Type: application/json
+
+{"reason": "{{reason}}", "evidence": "{{evidence}}"}
+
+### Summary
+GET {{host}}/api/v1/reports/summary?currency={{currency}}&from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### TransactionReport
+GET {{host}}/api/v1/reports/transactions?currency={{currency}}&from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### WalletReport
+GET {{host}}/api/v1/reports/wallets?currency={{currency}}&asOf={{asOf}}
+Authorization: Bearer {{accessToken}}
+
+### SettlementReport
+GET {{host}}/api/v1/reports/settlements?currency={{currency}}&from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### DifferenceReport
+GET {{host}}/api/v1/reports/discrepancies?currency={{currency}}&from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### ExportTransactions
+GET {{host}}/api/v1/reports/transactions.csv?currency={{currency}}&from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### ListAudit
+GET {{host}}/api/v1/audit-logs?from={{from}}&to={{to}}
+Authorization: Bearer {{accessToken}}
+
+### GetAudit
+GET {{host}}/api/v1/audit-logs/{{id}}
+Authorization: Bearer {{accessToken}}
+
+### TraceAudit
+GET {{host}}/api/v1/audit-logs/trace/{{traceId}}
+Authorization: Bearer {{accessToken}}

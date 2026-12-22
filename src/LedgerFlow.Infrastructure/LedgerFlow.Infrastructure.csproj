@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<ItemGroup>
+<PackageReference Include="RabbitMQ.Client" />
+<PackageReference Include="StackExchange.Redis" />
+<PackageReference Include="Otp.NET" />
+<ProjectReference Include="../LedgerFlow.Application/LedgerFlow.Application.csproj" />
+</ItemGroup></Project>

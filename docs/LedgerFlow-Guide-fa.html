@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهنمای فارسی LedgerFlow</title>
+<link rel="stylesheet" href="../web/admin/public/fonts/iranyekanx/font.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f4;color:#152d46;font:15px/1.95 Tahoma,Arial,sans-serif}
+section{max-width:820px;margin:24px auto;padding:42px 52px;background:white;border-radius:16px}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:2px solid #10a18e;padding-bottom:12px;color:#07695e;font-weight:bold}
+header b{font:700 21px Arial;letter-spacing:.4px}footer{color:#52697c;border-top:1px solid #d7e4ec;padding-top:10px;font-size:12px;margin-top:24px}
+h1,h2,h3,p{margin:12px 0}h1{font-size:29px;line-height:1.6}h2{font-size:24px}h3{font-size:17px;color:#09695f;margin-top:21px}
+.hero{margin:20px 0;background:#102843;padding:22px 26px;border-radius:14px;color:white}.hero h1{margin-top:0}.hero p{color:#dbf2f4}
+aside,.tile{padding:13px 17px;background:#e7f6f2;border-radius:10px;margin:16px 0}aside{border-right:4px solid #098374}
+.tile{flex:1;text-align:center;margin:0;padding:12px 6px}.tile b{display:block;color:#09695f;font-size:20px}
+.warn{background:#fff5e4;border-color:#c27a23}a{color:#00695f;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.8}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #dde7ed;vertical-align:top}th{background:#193853;color:white}tr:nth-child(even){background:#f3f7fa}td:first-child{font-weight:bold;width:28%}
+ol,ul{padding-right:22px}li{margin:8px 0}li::marker{color:#007c6b;font-weight:bold}code,bdi{direction:ltr;unicode-bidi:isolate}code{font-size:13px}nav a{display:block;padding:7px 0;border-bottom:1px solid #e3ecf0;text-decoration:none}
+.money td{white-space:nowrap}.money td:first-child{white-space:normal;width:36%}.small{font-size:13px;color:#496172}
+input{width:100%;accent-color:#06796d}output{font-weight:bold}label{display:block}
+@media(max-width:640px){section{padding:18px;margin:10px 0}body{font-size:14px}td,th{padding:6px 4px;font-size:12px}.flex{flex-wrap:wrap}.tile{min-width:110px}h1{font-size:23px}.money td{white-space:normal}}
+@page{size:A4;margin:0}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{width:210mm;height:296mm;margin:0;border-radius:0;padding:14mm 16mm 18mm;position:relative;break-after:page}section:last-of-type{break-after:auto}footer{position:absolute;bottom:10mm;right:16mm;left:16mm}.screen{display:none}a{text-decoration:none}}
+@media print{body{font-size:14px;line-height:1.82}section{padding-top:12mm}h3{margin-top:15px}.small{line-height:1.75}.hero{margin:16px 0}nav a{padding:5px 0}}
+body,header b{font-family:IRANYekanX,Tahoma,Arial,sans-serif}
+h1,h2,.tile b{font-weight:800}
+</style>
+<section id="start"><header><span>راهنمای آشنایی با محصول</span><b>LedgerFlow</b></header>
+<div class="hero"><h1>پول از کجا آمده و کجا رفته است؟</h1>
+<p>LedgerFlow سامانه‌ای آزمایشی برای مدیریت کیف پول و حسابداری یک سازمان است. هر بار که کسی پول واریز می‌کند، انتقال می‌دهد یا برمی‌دارد، می‌توانی وضعیت درخواست، تغییر مانده و سند حسابداری آن را دنبال کنی.</p></div>
+<h3>یک مثال از مسئله‌ای که پروژه حل می‌کند</h3>
+<p>فرض کن مشتری یک فروشگاه، کیف پولش را شارژ می‌کند. درست بعد از فشردن دکمه، اینترنت قطع می‌شود. مشتری نمی‌داند واریز انجام شده یا نه. اگر دوباره دکمه را بزند، ممکن است یک مبلغ را دو بار دریافت کند.</p>
+<p>در LedgerFlow هر درخواست مالی یک شناسه برای پیگیری دارد. اگر همان درخواست با همان کلید تکرار شود، سامانه می‌تواند پاسخ قبلی را برگرداند. اگر نتیجهٔ درگاه هنوز معلوم نباشد، وضعیت درخواست تا دریافت شواهد معتبر نامشخص می‌ماند.</p>
+<div class="flex"><div class="tile"><b>کیف پول</b>چقدر می‌توان خرج کرد؟</div><div class="tile"><b>تراکنش</b>چه اتفاقی افتاده؟</div><div class="tile"><b>دفتر کل</b>مبلغ کجا ثبت شده؟</div></div>
+<aside class="warn"><b>محدودهٔ پروژه</b><br>تمام کاربران و مبالغ آزمایشی‌اند. درگاه پرداخت و حساب بانک شبیه‌سازی شده‌اند. پول واقعی جابه‌جا نمی‌شود. اطلاعات کارت یا حساب واقعی وارد نکن.</aside>
+<h3>از کجا شروع کنم؟</h3>
+<nav><a href="#example">۰۲　یک مثال عددی از واریز تا تسویه</a><a href="#panel">۰۳　راهنمای هر ۱۵ بخش پنل یکپارچه</a><a href="#walk">۰۴　تمرین عملی و پیگیری پرداخت نامشخص</a><a href="#tech">۰۵　معماری فنی، شواهد تست و محدودیت‌ها</a></nav>
+<footer>نسخهٔ پنل یکپارچه · محیط محلی<span>۰۱ / ۰۵</span></footer></section>
+<section id="example"><header>مسیر پول در یک مثال<b>LedgerFlow</b></header>
+<h2>چطور ۱۰ میلیون ریال به ۸٫۵ میلیون می‌رسد؟</h2>
+<p>در سناریوی مرجع پروژه، دو کیف «الف» و «ب» با ماندهٔ صفر شروع می‌کنند. همهٔ مبالغ جدول به ریال هستند. هر سطر، وضعیت بعد از رویداد همان سطر را نشان می‌دهد.</p>
+<table class="money"><tr><th>رویداد</th><th>ماندهٔ الف</th><th>ماندهٔ ب</th><th>جمع دو کیف</th></tr>
+<tr><td>واریز موفق به الف</td><td>۱۰٬۰۰۰٬۰۰۰</td><td>۰</td><td>۱۰٬۰۰۰٬۰۰۰</td></tr>
+<tr><td>انتقال ۳ میلیون به ب</td><td>۷٬۰۰۰٬۰۰۰</td><td>۳٬۰۰۰٬۰۰۰</td><td>۱۰٬۰۰۰٬۰۰۰</td></tr>
+<tr><td>استرداد ۱ میلیون از ب به الف</td><td>۸٬۰۰۰٬۰۰۰</td><td>۲٬۰۰۰٬۰۰۰</td><td>۱۰٬۰۰۰٬۰۰۰</td></tr>
+<tr><td>برداشت موفق ۱٫۵ میلیون از الف</td><td>۶٬۵۰۰٬۰۰۰</td><td>۲٬۰۰۰٬۰۰۰</td><td>۸٬۵۰۰٬۰۰۰</td></tr></table>
+<h3>در فاصلهٔ درخواست برداشت تا تأیید چه می‌شود؟</h3>
+<p>تا وقتی درگاه پاسخ نداده، ۱٬۵۰۰٬۰۰۰ ریال از کیف الف رزرو می‌شود تا دوباره خرج نشود. ماندهٔ ثبت‌شده هنوز ۸ میلیون ریال است.</p>
+<div class="flex"><div class="tile"><b>۸٬۰۰۰٬۰۰۰</b>ثبت‌شده</div><div class="tile"><b id="held">۱٬۵۰۰٬۰۰۰</b>رزروشده</div><div class="tile"><b id="avail">۶٬۵۰۰٬۰۰۰</b>قابل استفاده</div></div>
+<div class="screen"><label>مبلغ رزرو را تغییر بده تا اثرش را ببینی<input type="range" min="0" max="8000000" step="100000" value="1500000" oninput="document.getElementById('held').textContent=Number(this.value).toLocaleString('fa-IR');document.getElementById('avail').textContent=(8000000-this.value).toLocaleString('fa-IR')"></label><small>این تمرین فقط اعداد همین صفحه را تغییر می‌دهد.</small></div>
+<h3>چرا داشبورد چند عدد متفاوت نشان می‌دهد؟</h3>
+<p><b>گردش ثبت‌شده ۱۵٬۵۰۰٬۰۰۰ ریال است.</b> مبلغ هر چهار رویداد جمع می‌شود. <b>خالص ورود وجه ۸٬۵۰۰٬۰۰۰ ریال است.</b> فقط واریز و برداشت از مرز سیستم عبور کرده‌اند. انتقال و استرداد، پول را بین دو کیف جابه‌جا کرده‌اند.</p>
+<aside><b>تسویه</b> مبلغ خالص ۸٫۵ میلیون را از حساب واسط درگاه به حساب بانک شبیه‌سازی‌شده منتقل می‌کند. ماندهٔ مشتریان دوباره تغییر نمی‌کند. با احتساب تسویه، پنج سند و ده سطر داریم. جمع بدهکار و بستانکار هر کدام ۲۴ میلیون ریال می‌شود.</aside>
+<footer>منبع مثال · سناریوی ReferenceDemo<span>۰۲ / ۰۵</span></footer></section>
+<section id="panel"><header>نقشهٔ پنل یکپارچه<b>LedgerFlow</b></header>
+<h2>برای هر کار کدام بخش را باز کنم؟</h2>
+<p>با نقش <bdi>SuperAdmin</bdi> از «مرکز عملیات» به این ۱۵ میان‌بر دسترسی داری. هر پیوند، همان بخش را روی سرور محلی باز می‌کند. ابتدا وارد حساب شو.</p>
+<table><tr><th>بخش پنل</th><th>کاربرد و نمونهٔ استفاده</th></tr>
+<tr><td><a href="https://localhost:8443/ListUsers">مدیریت مشتریان</a></td><td>کاربر را با ایمیل در صفحهٔ جاری پیدا کن و وضعیت حساب یا نقش او را ببین.</td></tr>
+<tr><td><a href="https://localhost:8443/WalletReport">مدیریت کیف پول‌ها</a></td><td>مانده، رزرو و مبلغ قابل استفاده را مقایسه کن. سقف و مسدودی هم از همین مسیر قابل بررسی‌اند.</td></tr>
+<tr><td><a href="https://localhost:8443/ListAccounts">حساب‌ها و دفتر کل</a></td><td>گردش حساب بانک، حساب واسط درگاه و بدهی سازمان به صاحبان کیف را ببین.</td></tr>
+<tr><td><a href="https://localhost:8443/ListDeposits">واریز</a></td><td>پیگیری شارژ کیف و نتیجهٔ درگاه آزمایشی.</td></tr>
+<tr><td><a href="https://localhost:8443/ListWithdrawals">برداشت</a></td><td>پیگیری خروج پول به مقصد آزمایشی و وضعیت درخواست.</td></tr>
+<tr><td><a href="https://localhost:8443/CreateTransfer">انتقال وجه</a></td><td>انتخاب مبدأ شخصی، مقصد هم‌ارز و مبلغ، سپس پیش‌نمایش و تأیید.</td></tr>
+<tr><td><a href="https://localhost:8443/ListTransactions">تراکنش‌ها</a></td><td>جست‌وجو با شناسهٔ کیف، وضعیت یا کد پیگیری و مشاهدهٔ تاریخچه.</td></tr>
+<tr><td><a href="https://localhost:8443/ListSettlements">تسویه‌حساب</a></td><td>گروه‌بندی پرداخت‌ها تا یک زمان مشخص، تأیید مستقل و اجرا.</td></tr>
+<tr><td><a href="https://localhost:8443/ListRuns">مغایرت‌گیری</a></td><td>مقایسهٔ صورت‌حساب درگاه با سوابق داخلی و ثبت دلیل اختلاف.</td></tr>
+<tr><td><a href="https://localhost:8443/Summary">گزارش‌های مالی</a></td><td>بررسی گردش، جریان خالص و توزیع تراکنش‌ها بر اساس نوع و وضعیت.</td></tr>
+<tr><td><a href="https://localhost:8443/RiskCenter">کنترل ریسک و تقلب</a></td><td>بررسی تکرار سریع برداشت یا انتقال و تصمیم‌گیری بر اساس شواهد.</td></tr>
+<tr><td><a href="https://localhost:8443/ListAudit">حسابرسی</a></td><td>پیدا کردن عامل عملیات، زمان، نتیجه و رویدادهای مرتبط با یک درخواست.</td></tr>
+<tr><td><a href="https://localhost:8443/ListSessions">امنیت نشست‌ها</a></td><td>دیدن نشست‌های حساب خودت و لغو نشست‌هایی که نیاز نداری.</td></tr>
+<tr><td><a href="https://localhost:8443/ListRoles">نقش‌ها و دسترسی‌ها</a></td><td>بررسی مجوزها و تعریف نقش سفارشی در محدودهٔ مجاز.</td></tr>
+<tr><td><a href="https://localhost:8443/Settings">تنظیمات سیستم</a></td><td>انتخاب ارز و دورهٔ پیش‌فرض گزارش‌ها برای همین حساب و مرورگر.</td></tr></table>
+<footer>پیوندها به محیط محلی روی پورت ۸۴۴۳ می‌روند.<span>۰۳ / ۰۵</span></footer></section>
+<section id="walk"><header>تمرین عملی با پنل<b>LedgerFlow</b></header>
+<h2>اولین بازدید، بدون تغییر مانده‌ها</h2>
+<ol>
+<li>اگر پنل خاموش است، Docker Desktop را اجرا کن. در پوشهٔ پروژه، برای راه‌اندازی سرویس‌های موجود دستور زیر را در PowerShell اجرا کن.<br><code>docker compose -f deploy/compose.yaml up -d --no-build</code></li>
+<li><a href="https://localhost:8443/Login">صفحهٔ ورود</a> را باز کن. اگر قبلاً با Admin وارد شده‌ای، ابتدا خارج شو. برای حساب یکپارچه از ابزار محلی <bdi>SuperAdmin-Login.cmd</bdi> در پوشهٔ <bdi>.local</bdi> استفاده کن. کد دومرحله‌ای را در زمان اعتبار آن وارد کن.</li>
+<li>در داشبورد، ارز «ریال ایران» و بازهٔ ۳۰ روز را انتخاب کن. اگر داده‌های نمونه قدیمی‌ترند، در گزارش‌ها بازه‌ای را انتخاب کن که تاریخ نمونه را در بر گیرد. نمودار هر روز را با قرار دادن نشانگر روی آن بخوان.</li>
+<li>در «تراکنش‌ها»، یک واریز ثبت‌شده را باز کن. مبلغ، کد پیگیری و تاریخچه را بخوان. در «دفتر کل» سند مربوط به همان تراکنش را پیدا کن و دو سمت سند را مقایسه کن.</li>
+<li>در «مدیریت کیف پول‌ها» یک کیف را پیدا کن. مبلغ رزرو را از ماندهٔ ثبت‌شده کم کن. حاصل باید با «قابل استفاده» برابر باشد.</li>
+</ol>
+<h3>وقتی نتیجهٔ پرداخت روشن نیست</h3>
+<table><tr><th>وضعیت</th><th>معنا و اقدام مناسب</th></tr>
+<tr><td>در انتظار / در پردازش</td><td>درخواست ثبت شده و پردازش ادامه دارد. رسید همان درخواست را پیگیری کن.</td></tr>
+<tr><td>نامشخص</td><td>نتیجهٔ نهایی درگاه در دسترس نیست. پیش از ثبت نتیجه، شناسهٔ درگاه و شواهد را تطبیق بده.</td></tr>
+<tr><td>ثبت‌شده</td><td>اثر مالی در دفتر ثبت شده است. سند و ماندهٔ مربوط را بررسی کن.</td></tr>
+<tr><td>ناموفق / لغوشده</td><td>دلیل و تاریخچه را ببین. برای برداشت، آزاد شدن رزرو را هم کنترل کن.</td></tr></table>
+<aside class="warn"><b>دو مرز مهم برای مدیر یکپارچه</b><br>مشاهدهٔ کیف مشتری مجوز خرج کردن موجودی او را نمی‌دهد. برای تمرین پرداخت، از «کیف‌های شخصی آزمایشی» استفاده کن. سازندهٔ یک تسویه نیز باید تأیید را به شخص مجاز دیگری بسپارد.</aside>
+<footer>کد ورود، رمز و کلیدهای خصوصی در این راهنما ذخیره نشده‌اند.<span>۰۴ / ۰۵</span></footer></section>
+<section id="tech"><header>پشت صحنهٔ پروژه<b>LedgerFlow</b></header>
+<h2>بعد از زدن دکمهٔ واریز چه می‌شود؟</h2>
+<ol>
+<li><b>پنل Angular</b> مبلغ و شناسهٔ کیف را همراه با کلید یکتای درخواست به API می‌فرستد. مبالغ ریالی با واحد ریال و مبالغ دلاری با واحد سنت ثبت می‌شوند.</li>
+<li><b>سرویس ASP.NET Core 10</b> نشست، مجوز و مالکیت را بررسی می‌کند. در SQL Server 2022 درخواست و پیام مربوط به ادامهٔ پردازش با هم ذخیره می‌شوند. تغییرات ساختار پایگاه داده با مهاجرت‌های EF Core اعمال می‌شوند.</li>
+<li><b>RabbitMQ و Worker</b> پردازش پس‌زمینه را انجام می‌دهند. اگر صف قطع شود، پیام ذخیره‌شده در پایگاه داده برای ارسال بعدی باقی می‌ماند. Worker پیام تکراری را تشخیص می‌دهد.</li>
+<li><b>درگاه آزمایشی</b> نتیجهٔ سناریو را دریافت می‌کند. پس از موفقیت، مانده و سطرهای بدهکار و بستانکار در یک تراکنش پایگاه داده ثبت می‌شوند. Redis فهرست ارزها را موقتاً نگه می‌دارد. مرجع مانده‌ها SQL Server است.</li>
+</ol>
+<h3>چطور کیفیت نسخهٔ پنل یکپارچه بررسی شد؟</h3>
+<div class="flex"><div class="tile"><b>۱۴۹</b>تست بک‌اند</div><div class="tile"><b>۸۲</b>عملیات API</div><div class="tile"><b>۱۰</b>تست مرورگر</div></div>
+<p>گزارش نسخهٔ یکپارچه شامل ۱۵ تست واحد، ۸۳ تست معماری و قرارداد و ۵۱ تست یکپارچگی است. در مرورگر، ۹ تست نقش‌ها و مشتری و یک تست جدا برای ۱۵ مسیر مدیر یکپارچه موفق شدند. آزمون بار و قطعی سرویس‌ها مربوط به نسخهٔ قبلی‌اند.</p>
+<aside><b>چرا تعداد مغایرت صفر است اما دو پرداخت نامشخص داریم؟</b><br>در آخرین کنترل ثبت‌شده، دو واریز آزمایشی ۵۰۰ ریالی هنوز پاسخ نهایی نداشتند. هیچ‌کدام موجودی را افزایش نداده بود. تراز بودن دفتر نشان می‌دهد ثبت‌ها متعادل‌اند، ولی به‌تنهایی مشخص نمی‌کند درگاه چه نتیجه‌ای داده است.</aside>
+<h3>اگر می‌خواهی کد را بررسی کنی</h3>
+<p class="small">رابط کاربری در <bdi>web/admin/src</bdi>، منطق مالی در <bdi>src/LedgerFlow.Persistence</bdi> و نمونهٔ کامل مالی در <bdi>tests/LedgerFlow.IntegrationTests/Demo.cs</bdi> قرار دارد. جزئیات فنی را در <a href="https://localhost:8443/openapi/v1.json">قرارداد API</a> و گزارش نتایج را در <bdi>docs/verification.md</bdi> می‌بینی.</p>
+<p class="small">این نسخه برای آموزش، توسعه و نمایش محلی است. اتصال بانکی، ممیزی مستقل و تأیید آمادگی بهره‌برداری واقعی در دامنهٔ این نسخه نیست.</p>
+<footer>مبنای گزارش · نسخهٔ ۲۲ دسامبر ۲۰۲۶<span>۰۵ / ۰۵</span></footer></section></html>

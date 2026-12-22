@@ -1,0 +1,12 @@
+<Solution>
+<Project Path="src/LedgerFlow.Domain/LedgerFlow.Domain.csproj" />
+<Project Path="src/LedgerFlow.Contracts/LedgerFlow.Contracts.csproj" />
+<Project Path="src/LedgerFlow.Application/LedgerFlow.Application.csproj" />
+<Project Path="src/LedgerFlow.Persistence/LedgerFlow.Persistence.csproj" />
+<Project Path="src/LedgerFlow.Infrastructure/LedgerFlow.Infrastructure.csproj" />
+<Project Path="src/LedgerFlow.Api/LedgerFlow.Api.csproj" />
+<Project Path="src/LedgerFlow.Worker/LedgerFlow.Worker.csproj" />
+<Project Path="tests/LedgerFlow.UnitTests/LedgerFlow.UnitTests.csproj" />
+<Project Path="tests/LedgerFlow.IntegrationTests/LedgerFlow.IntegrationTests.csproj" />
+<Project Path="tests/LedgerFlow.ArchitectureTests/LedgerFlow.ArchitectureTests.csproj" />
+</Solution>

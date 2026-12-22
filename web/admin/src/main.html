@@ -1,0 +1,109 @@
+<router-outlet/>
+<header><strong dir="ltr"><b>◈</b> LedgerFlow</strong><span>محیط آزمایشی</span>
+@if(me){<button class="plain" (click)="submit({name:'Logout',fields:{},key:''})" [disabled]="busy">خروج</button>}</header>
+<div class="layout" [class.guest]="!me">
+@if(me){<aside><a [class.active]="op==='Dashboard'" routerLink="/">◈ مرکز عملیات</a><input type="search" aria-label="جست‌وجوی عملیات" placeholder="جست‌وجوی عملیات…" (input)="query=$any($event.target).value">@if(query){@for(n of matches;track n){<a [routerLink]="'/'+n">{{names[n]}}</a>}@empty{<small>نتیجه‌ای یافت نشد</small>}}@else{
+@for(group of menu|keyvalue;track group.key){
+<details [open]="group.value.includes(op)"><summary>{{groups[group.key]}}</summary>
+@for(link of group.value;track link){<a [routerLink]="'/'+link" [class.active]="op===link">{{names[link]}}</a>}
+</details>}}</aside>}
+<main>
+@if(me){<small>{{me.email}} · {{me.roles.join(' / ')}}</small>}
+<h1>{{names[op]||(permissions.has('Summary')?'داشبورد مالی':'مرکز عملیات')}}</h1>
+@if(retry&&!busy){<section>درخواست در انتظار بررسی · {{names[retry.name]}}
+<button (click)="submit(retry)">بررسی مجدد</button></section>}
+@if(op==='Dashboard'){
+@if(unified){
+<nav class="modules" aria-label="بخش‌های پنل یکپارچه">
+@for(link of shortcuts;track link[0]){<a [routerLink]="'/'+link[0]">{{link[1]}}</a>}
+</nav>}
+@if(!permissions.has('ListWallets')||unified){<lf-overview [rights]="permissions" [currency]="currency" [days]="period" (review)="follow($event.name,$event.row)"/>}
+@if(unified){<h3>کیف‌های شخصی آزمایشی</h3><p>واریز، برداشت و انتقال از کیف‌های این حساب انجام می‌شود. برای بررسی کیف مشتریان، مدیریت کیف پول‌ها را باز کنید.</p>}
+<div class="grid">@for(w of wallets;track w.id){<article class="wallet">
+<strong>{{w.currency}} · {{display(w.status)}}</strong>
+<p>قابل استفاده</p><h2>{{w.availableMinor}}</h2>
+<p>ثبت‌شده {{w.postedMinor}} · رزرو {{w.heldMinor}}</p><code>{{w.id}}</code>
+<button (click)="open('CreateDeposit',{walletId:w.id,currency:w.currency})">واریز</button>
+<button (click)="open('CreateWithdrawal',{walletId:w.id,currency:w.currency})">برداشت</button>
+<button (click)="open('CreateTransfer',{sourceWalletId:w.id,currency:w.currency})">انتقال</button>
+</article>}
+@if(permissions.has('CreateWallet')){<a class="add" routerLink="/CreateWallet">＋ افتتاح کیف</a>}</div>
+@if(!unified){<h3>دسترسی سریع</h3><div class="grid">@for(group of menu|keyvalue;track group.key){<a class="tile" [routerLink]="'/'+group.value[0]">{{groups[group.key]}} ←</a>}</div>}
+}@else if(op==='Settings'&&unified){
+<section><h3>پیش‌فرض گزارش‌ها و داشبورد</h3>
+<div class="grid"><label>ارز پیش‌فرض<select #unit [value]="currency"><option value="IRR">ریال</option><option value="USD">سنت آمریکا</option></select></label>
+<label>دورهٔ پیش‌فرض<select #windowSize [value]="period"><option value="1">یک روز</option><option value="7">هفت روز</option><option value="30">سی روز</option></select></label></div>
+<button (click)="savePreferences(unit.value,windowSize.value)">ذخیره تنظیمات</button></section>
+<section><h3>کنترل‌های سیستم</h3><p>محیط شبیه‌سازی · ورود دومرحله‌ای اجباری · تأیید تسویه توسط شخص دوم</p>
+<a routerLink="/ListCurrencies">ارزهای فعال</a><a routerLink="/ListSessions">مدیریت نشست‌ها</a><a routerLink="/ListPermissions">مجوزهای سیستم</a></section>
+}@else if(op==='RiskCenter'&&unified){
+<section><h3>پیگیری موارد مشکوک</h3><p>هشدار سرعت برای پنجمین برداشت یا انتقال یک کاربر در پنج دقیقه و رخدادهای بعدی همان بازه محاسبه می‌شود. پیش از مسدودی، سوابق و شواهد را بررسی کنید.</p>
+<a routerLink="/WalletReport">مدیریت حدود و مسدودی</a><a routerLink="/ListTransactions">بررسی تراکنش‌ها</a><a routerLink="/DifferenceReport">پیگیری مغایرت</a><a routerLink="/ListAudit">رویدادهای امنیتی</a></section>
+<lf-overview [rights]="permissions" [currency]="currency" [days]="period" (review)="follow($event.name,$event.row)"/>
+}@else{
+@if(reviewRow){
+<section class="review">
+@if(op==='ResolveDifference'){
+<h3>{{display(reviewRow.kind)}}</h3>
+<p>مقدار مورد انتظار</p><code>{{display(reviewRow.expected)}}</code>
+<p>مقدار دریافتی</p><code>{{display(reviewRow.actual)}}</code>
+<p>ثبت مستندات، مغایرت را می‌بندد و ماندهٔ کیف را تغییر نمی‌دهد.</p>
+}@else{
+<h3>{{display(reviewRow.type)}} · {{reviewRow.amountMinor}} {{reviewRow.currency}}</h3>
+<p>وضعیت فعلی · {{display(reviewRow.status)}}</p>
+<p>فقط نتیجهٔ سناریوی آزمایشی را ثبت کنید. وضعیت نامشخص به معنی شکست پرداخت نیست.</p>}
+<a routerLink="/" (click)="open('Dashboard')">بازگشت بدون ثبت</a>
+</section>}
+<form [formGroup]="form" (ngSubmit)="submit()">
+<div class="grid">
+@for(k of fields;track k){
+<label>{{labels[k]||k}}
+@if(reviewRow&&(k==='id'||k==='providerRef')){<input dir="ltr" readonly [formControlName]="k">}
+@else if(k==='beneficiaryId'){<select [formControlName]="k"><option value="">انتخاب مقصد</option>@for(b of me.beneficiaries;track b.beneficiaryId){<option [value]="b.beneficiaryId">{{b.label}}</option>}</select>}
+@else if(options(k).length){<select [formControlName]="k"><option value="">انتخاب کنید</option>@for(v of options(k);track v){<option [value]="v">{{display(v)}}</option>}</select>}
+@else if(k==='code' && (op==='VerifyLogin'||op==='EnableMfa')){
+<input dir="ltr" autocomplete="one-time-code" inputmode="numeric" maxlength="6" [formControlName]="k" aria-describedby="otp-help">
+<small id="otp-help">کد ۶ رقمی LedgerFlow را از برنامهٔ رمزساز خود وارد کنید. این کد با پیامک یا ایمیل ارسال نمی‌شود.</small>}
+@else if(choices.length && (k==='roleIds'||k==='permissionIds')){
+<select #picker [multiple]="k==='permissionIds'" [attr.size]="k==='permissionIds'?10:null" (change)="choose(k,picker)">
+@if(k==='roleIds'){<option value="" [selected]="!selected(k).length">بدون نقش</option>}
+@for(c of choices;track c.id){<option [value]="c.id" [selected]="selected(k).includes(c.id)">{{names[c.name]||c.name}} · {{c.name}}</option>}
+</select>
+@if(k==='permissionIds'){<small>برای انتخاب چند مورد کلید Ctrl یا Command را نگه دارید.</small>}}
+@else if(arrays.includes(k)){<textarea dir="ltr" [formControlName]="k" rows="6"></textarea>}
+@else{<input dir="ltr" [type]="k==='password'?'password':k==='email'?'email':dates.includes(k)?'datetime-local':'text'" [formControlName]="k" [attr.inputmode]="k.endsWith('Minor')?'numeric':null">}
+@if(form.controls[k].touched&&form.controls[k].invalid){<small class="bad">مقدار معتبر وارد کنید</small>}
+</label>}
+</div>
+@if(fields.includes('currency')){<p>ریال ایران (IRR) · سنت آمریکا (USD)</p>}
+@if(fields.includes('password')){<p>رمز عبور حداقل ۱۲ نویسه</p>}
+<button [disabled]="busy||preview?.eligible===false">{{op==='CreateTransfer'?(preview?'تأیید و انتقال':'پیش‌نمایش انتقال'):names[op]}}</button>
+@if(!me){<a [routerLink]="op==='Login'?'/Register':'/Login'">{{op==='Login'?'ایجاد حساب':'بازگشت به ورود'}}</a>}
+</form>}
+<div role="status">@if(busy){<p>در حال بررسی…</p>}@if(error){<p class="bad">{{error}}</p>}@if(info){<p>{{info}}</p>}</div>
+@if(tag){<p>نسخه <code>{{tag}}</code></p>}
+@if(results.length>1){<input aria-label="جست‌وجو" placeholder="جست‌وجو در این صفحه" [value]="filter" (input)="filter=$any($event.target).value">}
+@if(columns[op]&&results.length){
+@if(statuses.length){<select aria-label="فیلتر وضعیت صفحه" [value]="statusFilter" (change)="statusFilter=$any($event.target).value"><option value="">همهٔ وضعیت‌ها</option>@for(s of statuses;track s){<option [value]="s">{{display(s)}}</option>}</select>}
+<section class="scroll"><table><caption>{{names[op]}} · {{visible.length}} ردیف در این صفحه</caption>
+<thead><tr>@for(k of columns[op];track k){<th>{{labels[k]||k}}</th>}<th>عملیات</th></tr></thead>
+<tbody>@for(r of visible;track r['id']){
+<tr>@for(k of columns[op];track k){<td><bdi [class.bad]="r[k]==='Failed'||r[k]==='Disabled'||(k==='mfaEnabled'&&!r[k])">{{k==='action'?(names[r[k]]||r[k]):display(r[k])}}</bdi></td>}
+<td>@for(action of actions(r);track action){<button [disabled]="busy" (click)="follow(action,r)">{{names[action]}}</button>}
+<details><summary>مشخصات</summary>@for(p of r|keyvalue;track p.key){<div>{{labels[p.key]||p.key}} · <bdi>{{display(p.value)}}</bdi></div>}</details></td>
+</tr>}@empty{<tr><td [attr.colspan]="columns[op].length+1">نتیجه‌ای یافت نشد.</td></tr>}</tbody></table></section>
+}@else{
+@for(r of visible;track $index){
+<section>@for(pair of r|keyvalue;track pair.key){@if(pair.value!==null){
+@if(table(pair.value);as rows){
+<div class="scroll"><table><caption>{{labels[pair.key]||pair.key}}</caption><thead><tr>@for(k of keys(rows[0]);track k){<th>{{labels[k]||k}}</th>}</tr></thead>
+<tbody>@for(line of rows;track $index){<tr>@for(k of keys(rows[0]);track k){<td><bdi>{{display(line[k])}}</bdi></td>}</tr>}</tbody></table></div>
+}@else{<div class="row"><span>{{labels[pair.key]||pair.key}}</span><bdi>{{display(pair.value)}}</bdi></div>}}}
+@for(action of actions(r);track action){<button [disabled]="busy" (click)="follow(action,r)">{{names[action]}}</button>}
+@if(r.otpauthUri){<p>این نشانی محرمانه را در برنامهٔ رمزساز وارد کنید و سپس فعال‌سازی را ادامه دهید.</p><button (click)="open('EnableMfa')">{{names['EnableMfa']}}</button>}
+@if(r.id&&r.type&&permissions.has('GetTimeline')){<button (click)="open('GetTimeline',{id:r.id});submit()">تاریخچه</button>}
+@if(r.providerRef&&permissions.has('Simulate'+r.type)){<button (click)="follow('Simulate'+r.type,r)">ثبت نتیجه</button>}
+</section>}}
+@if(history.length>1){<button [disabled]="busy" (click)="page(false)">قبلی</button>}
+@if(cursor){<button [disabled]="busy" (click)="page(true)">بعدی</button>}
+</main></div>

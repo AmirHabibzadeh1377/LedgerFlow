@@ -1,0 +1,97 @@
+Auth
+POST auth/register Register public email password 201 User
+POST auth/login Login public email password 200 LoginResult
+POST auth/mfa/verify VerifyLogin public challengeId code 200 Token
+POST auth/refresh Refresh cookie - 200 Token
+POST auth/logout Logout cookie - 204 -
+GET auth/sessions ListSessions self - 200 Session[]
+DELETE auth/sessions/{id} RevokeSession self - 204 -
+POST auth/mfa/setup SetupMfa self password 200 Setup
+POST auth/mfa/enable EnableMfa self code 204 -
+Users
+GET users ListUsers admin - 200 User[]
+GET users/me GetMe self - 200 User
+GET users/{id} GetUser admin - 200 User
+PUT users/{id}/status SetUserStatus admin status reason 200 User
+PUT users/{id}/roles SetUserRoles admin roleIds reason 200 User
+Roles
+GET roles ListRoles admin - 200 Role[]
+POST roles CreateRole admin name 201 Role
+GET roles/{id} GetRole admin - 200 Role
+PUT roles/{id}/permissions SetRolePermissions admin permissionIds reason 200 Role
+DELETE roles/{id} DeleteRole admin - 204 -
+Permissions
+GET permissions ListPermissions admin - 200 Permission[]
+GET permissions/me MyPermissions self - 200 Permission[]
+GET permissions/{id} GetPermission admin - 200 Permission
+Wallets
+GET wallets ListWallets owner - 200 Wallet[]
+POST wallets CreateWallet self currency 201 Wallet
+GET wallets/{id} GetWallet owner - 200 Wallet
+POST wallets/{id}/freeze FreezeWallet risk reason 200 Wallet
+POST wallets/{id}/unfreeze UnfreezeWallet risk reason 200 Wallet
+POST wallets/{id}/close CloseWallet owner reason 200 Wallet
+GET wallets/{id}/limits GetLimits owner - 200 Limits
+PUT wallets/{id}/limits SetLimits risk dailyMinor perTransferMinor reason 200 Limits
+GET wallets/currencies ListCurrencies self - 200 Currency[]
+Balances
+GET wallets/{id}/balance GetBalance owner - 200 Balance
+GET wallets/{id}/holds ListHolds owner - 200 Hold[]
+POST wallets/{id}/holds PlaceHold risk amountMinor currency reason expiresAt 201 Hold
+POST wallets/{id}/holds/{holdId}/release ReleaseHold risk reason 200 Hold
+Deposits
+POST deposits CreateDeposit owner walletId amountMinor currency reference 202 Transaction
+GET deposits ListDeposits owner - 200 Transaction[]
+GET deposits/{id} GetDeposit owner - 200 Transaction
+POST deposits/{id}/simulate SimulateDeposit simulator outcome providerRef 202 Receipt
+Withdrawals
+POST withdrawals CreateWithdrawal owner walletId amountMinor currency reference beneficiaryId 202 Transaction
+GET withdrawals ListWithdrawals owner - 200 Transaction[]
+GET withdrawals/{id} GetWithdrawal owner - 200 Transaction
+POST withdrawals/{id}/cancel CancelWithdrawal owner reason 200 Transaction
+POST withdrawals/{id}/simulate SimulateWithdrawal simulator outcome providerRef 202 Receipt
+Transfers
+POST transfers CreateTransfer owner sourceWalletId destinationWalletId amountMinor currency reference 201 Transaction
+GET transfers ListTransfers participant - 200 Transaction[]
+GET transfers/{id} GetTransfer participant - 200 Transaction
+POST transfers/quote QuoteTransfer owner sourceWalletId destinationWalletId amountMinor currency 200 Quote
+Transactions
+GET transactions ListTransactions participant - 200 Transaction[]
+GET transactions/{id} GetTransaction participant - 200 Transaction
+GET transactions/{id}/timeline GetTimeline participant - 200 Event[]
+POST transactions/{id}/refunds RefundTransfer recipient amountMinor currency reference reason 201 Transaction
+GET transactions/{id}/refunds ListRefunds participant - 200 Transaction[]
+POST transactions/{id}/reversals ReverseTransfer finance reason reference 201 Transaction
+Ledger
+GET ledger/accounts ListAccounts auditor - 200 Account[]
+GET ledger/accounts/{id} GetAccount auditor - 200 Account
+GET ledger/accounts/{id}/lines ListAccountLines auditor - 200 Line[]
+GET ledger/entries ListEntries auditor - 200 Entry[]
+GET ledger/entries/{id} GetEntry auditor - 200 Entry
+GET ledger/trial-balance TrialBalance auditor currency asOf 200 Trial
+Settlements
+POST settlements CreateSettlement finance currency cutoff 201 Batch
+GET settlements ListSettlements finance - 200 Batch[]
+GET settlements/{id} GetSettlement finance - 200 Batch
+GET settlements/{id}/items ListSettlementItems finance - 200 Item[]
+POST settlements/{id}/approve ApproveSettlement finance reason 200 Batch
+POST settlements/{id}/execute ExecuteSettlement finance - 202 Batch
+POST settlements/{id}/retry RetrySettlement finance reason 202 Batch
+Reconciliation
+POST reconciliation/imports ImportStatement finance statementId currency from to rows 201 Run
+GET reconciliation/runs ListRuns finance - 200 Run[]
+GET reconciliation/runs/{id} GetRun finance - 200 Run
+POST reconciliation/runs/{id}/match MatchStatement finance - 202 Run
+GET reconciliation/runs/{id}/discrepancies ListDiscrepancies finance - 200 Difference[]
+POST reconciliation/discrepancies/{id}/resolve ResolveDifference finance reason evidence 200 Difference
+Reports
+GET reports/summary Summary analyst currency from to 200 Summary
+GET reports/transactions TransactionReport analyst currency from to 200 Transaction[]
+GET reports/wallets WalletReport analyst currency asOf 200 Balance[]
+GET reports/settlements SettlementReport analyst currency from to 200 Batch[]
+GET reports/discrepancies DifferenceReport analyst currency from to 200 Difference[]
+GET reports/transactions.csv ExportTransactions analyst currency from to 200 CSV
+AuditLogs
+GET audit-logs ListAudit adminAudit from to 200 Audit[]
+GET audit-logs/{id} GetAudit adminAudit - 200 Audit
+GET audit-logs/trace/{traceId} TraceAudit adminAudit - 200 Audit[]

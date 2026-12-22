@@ -1,0 +1,20 @@
+{
+  "scope": "Kestrel HTTP \u002B SQL, excluding AMQP",
+  "serverErrors": 0,
+  "users": 20,
+  "elapsed": 302.8797986,
+  "requests": 2382,
+  "perSecond": 7.864506021894852,
+  "p50Ms": 80.9552,
+  "p95Ms": 278.0763,
+  "p99Ms": 905.9764,
+  "errors": 0,
+  "conflicts": 200,
+  "replays": 200,
+  "posted": 1982,
+  "final": "1982",
+  "processors": 12,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "runtime": "10.0.3",
+  "at": "2026-12-21T21:31:28.9078904Z"
+}

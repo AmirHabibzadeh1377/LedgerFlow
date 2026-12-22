@@ -1,0 +1,50 @@
+name: LedgerFlow
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.103
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/admin/package-lock.json
+      - run: python docs/ledgerflow/verify.py && python tools/openapi.py && git diff --exit-code
+      - working-directory: web/admin
+        run: npm ci && npm run lint && npm run build && npx playwright install --with-deps chromium
+      - run: dotnet restore --locked-mode && dotnet build --no-restore
+      - run: |
+          password="Lf!$(openssl rand -hex 18)"
+          docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$password" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          timeout 150 bash -c 'until docker logs sql 2>&1 | grep -q "ready for client connections"; do sleep 2; done'
+          export LedgerHttp=1 CoverageFile="$RUNNER_TEMP/covered.txt"
+          TestSql="Server=localhost;Database=LedgerFlowSyntheticTests;User ID=sa;Password=$password;TrustServerCertificate=True" dotnet test --no-build
+          python tools/coverage.py "$CoverageFile"
+      - name: Compose smoke test and browser tests
+        run: |
+          docker stop sql
+          cd deploy
+          for name in SA_PASSWORD APP_PASSWORD JWT_KEY MQ_PASSWORD; do echo "$name=Lf9a$(openssl rand -hex 32)" >> .env; done
+          docker compose -f compose.yaml -f compose.ci.yaml up --build -d
+          curl -kfsS --retry 30 --retry-delay 4 --retry-all-errors https://localhost:8443/health/ready
+          docker compose exec -T rabbitmq rabbitmq-diagnostics -q ping
+          python ../tools/broker-recovery.py
+          pwsh -File ../tools/reconcile.ps1
+          export TestSql="Server=127.0.0.1,11433;Database=LedgerFlowSyntheticTransport;User ID=sa;Password=$(sed -n 's/^SA_PASSWORD=//p' .env);TrustServerCertificate=True"
+          export TestBroker="amqp://ledger:$(sed -n 's/^MQ_PASSWORD=//p' .env)@127.0.0.1:15673/"
+          dotnet test ../tests/LedgerFlow.IntegrationTests --no-build --filter Category=Transport -p:RunSettingsFilePath=
+          cd ../web/admin
+          LEDGER_STAFF_TEST=1 BASE_URL=https://localhost:8443 npm test -- --workers=1
+      - name: Package verified demo images
+        run: |
+          cd deploy
+          docker compose images -q api worker web | sort -u | xargs docker save | gzip > ../ledgerflow-images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ledgerflow-demo
+          path: ledgerflow-images.tar.gz
+          retention-days: 7

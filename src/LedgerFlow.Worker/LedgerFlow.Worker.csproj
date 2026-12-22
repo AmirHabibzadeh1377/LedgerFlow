@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+<ItemGroup>
+<PackageReference Include="Serilog.AspNetCore" />
+<ProjectReference Include="../LedgerFlow.Infrastructure/LedgerFlow.Infrastructure.csproj" />
+<ProjectReference Include="../LedgerFlow.Persistence/LedgerFlow.Persistence.csproj" />
+</ItemGroup></Project>

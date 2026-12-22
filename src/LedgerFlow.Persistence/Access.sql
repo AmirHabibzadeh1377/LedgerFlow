@@ -1,0 +1,12 @@
+CREATE TABLE Permissions(Id uniqueidentifier primary key default newid(),CreatedAt datetime2 default sysutcdatetime(),Code nvarchar(80) unique not null,Family nvarchar(32) not null);
+CREATE TABLE RolePermissions(RoleId uniqueidentifier references AspNetRoles,PermissionId uniqueidentifier references Permissions,primary key(RoleId,PermissionId));
+CREATE TABLE Sessions(Id uniqueidentifier primary key,CreatedAt datetime2,UserId uniqueidentifier not null references AspNetUsers, FamilyId uniqueidentifier unique default newid(),ExpiresAt datetime2,RevokedAt datetime2,SecurityVersion int);
+CREATE INDEX IX_Session ON Sessions(UserId,RevokedAt);
+CREATE TABLE RefreshTokens(Id uniqueidentifier primary key,CreatedAt datetime2,SessionId uniqueidentifier references Sessions,TokenHash binary(32) unique,ExpiresAt datetime2,UsedAt datetime2,ReplacedById uniqueidentifier references RefreshTokens,RevokedAt datetime2);
+CREATE TABLE MfaChallenges(Id uniqueidentifier primary key,CreatedAt datetime2,UserId uniqueidentifier references AspNetUsers,ExpiresAt datetime2,UsedAt datetime2,Attempts int default 0,Purpose nvarchar(12),SecurityVersion int);
+CREATE TABLE AuditLogs(Id uniqueidentifier primary key default newid(),CreatedAt datetime2,ActorId uniqueidentifier null references AspNetUsers,Action nvarchar(80),TargetType nvarchar(80),TargetId uniqueidentifier,Outcome nvarchar(48),TraceId nvarchar(128),Reason nvarchar(400),SafeChangesJson nvarchar(max));
+CREATE INDEX IX_Trace ON AuditLogs(TraceId);
+CREATE INDEX IX_Log ON AuditLogs(CreatedAt,Id);
+CREATE TABLE Currencies(Id uniqueidentifier primary key default newid(),CreatedAt datetime2 default sysutcdatetime(), Code char(3) unique,Scale smallint,Enabled bit default 1);
+INSERT Currencies(Code,Scale) values('IRR',0),('USD',2);
+CREATE TABLE DemoBeneficiaries(Id uniqueidentifier primary key default newid(),CreatedAt datetime2 default sysutcdatetime(), UserId uniqueidentifier references AspNetUsers,Currency char(3) references Currencies(Code),Label nvarchar(64),Enabled bit default 1,unique(UserId,Currency));

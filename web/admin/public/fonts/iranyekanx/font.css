@@ -1,0 +1,43 @@
+/* IRANYekanX FaNum — Fontiran. Install licensed WOFF2 assets locally. */
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-DemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-ExtraBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: IRANYekanX;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("./IRANYekanXFaNum-Black.woff2") format("woff2");
+}
