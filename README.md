@@ -8,6 +8,16 @@ LedgerFlow models wallet payments, double-entry accounting, independent settleme
 
 LedgerFlow is a single-organization accounting sandbox. Use synthetic identities and simulated balances exclusively. There are no card fields, live payment credentials, bank calls or external notification destinations. The Bank account is a local control account. Never expose this demonstration stack to the public internet.
 
+## Follow a payment through settlement
+
+Start with the [five-minute demo](docs/demo.md) or read its [C# integration test](tests/LedgerFlow.IntegrationTests/Demo.cs). A customer deposits 10 million IRR, transfers 3 million and receives a 1 million refund. A 1.5 million withdrawal leaves 8.5 million across both wallets. A second finance user must approve the settlement.
+
+* **Accounting** — Five journals produce ten lines. Debits and credits each total 24 million IRR and the clearing balance returns to zero. See the [SQL reconciliation checks](tools/reconcile.sql).
+* **Reconciliation** — Changing one amount on the imported statement produces an amount mismatch. The test follows the discrepancy through resolution.
+* **Retries** — A [five-minute HTTP and SQL run](docs/load-sql2022.json) with 20 virtual users recorded 1,982 posted transfers, 200 replays and 200 expected conflicts across 2,382 requests. The final destination balance was 1,982 units. The timing excludes broker delivery.
+
+[Architecture and transaction boundaries](docs/architecture.md) · [Test scope and limitations](docs/verification.md)
+
 ## Operations and reporting
 
 See the [role-specific dashboard guide](docs/operations-dashboard.md) for financial metrics, permission boundaries, audit signals and monitoring. After starting the local stack, run `./tools/reconcile.ps1` in PowerShell 7 to cross-check journals, wallet projections, holds, payment postings and settlement totals. The check runs in a read-only transaction against LedgerFlowSynthetic and returns a failure when an accounting check fails. It reports open operational cases separately. Review unknown outcomes before retrying any simulation.
